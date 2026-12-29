@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PATISSERIE ARCHIVE｜全系列手作甜點食譜編輯室</title>
+  <title>Oven Draft｜烤箱草稿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line-hairline);
     }
@@ -46,7 +46,7 @@
     .header-inner {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 18px 40px;
+      padding: 12px 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,22 +56,24 @@
       text-decoration: none;
       color: var(--ink-black);
       display: flex;
-      align-items: baseline;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
     }
 
-    .brand-en {
-      font-family: var(--font-en-sans);
-      font-weight: 600;
-      font-size: 1.05rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .brand-logo-sm {
+      height: 50px;
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply;
+      transform: scale(1.25);
+      transform-origin: left center;
     }
 
     .brand-zh {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--ink-gray);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
+      margin-left: 16px;
     }
 
     .header-nav {
@@ -119,7 +121,7 @@
     .editorial-hero {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 64px 40px 48px;
+      padding: 48px 40px 44px;
       border-bottom: 1px solid var(--line-hairline);
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -133,16 +135,24 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ink-gray);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       display: block;
     }
 
     .hero-title {
-      font-family: var(--font-en-serif);
-      font-size: clamp(2.6rem, 5vw, 4.2rem);
       font-weight: 500;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .hero-logo-lg {
+      height: 170px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+      mix-blend-mode: multiply;
+      margin-left: -28px;
+      margin-top: -10px;
+      margin-bottom: -10px;
     }
 
     .hero-title span {
@@ -151,7 +161,7 @@
       font-size: 1.15rem;
       font-weight: 500;
       letter-spacing: 0.18em;
-      margin-top: 14px;
+      margin-top: 12px;
       color: var(--ink-black);
     }
 
@@ -561,6 +571,7 @@
       .header-inner, .editorial-hero, .index-section, main, footer { padding-left: 20px; padding-right: 20px; }
       .editorial-grid { grid-template-columns: 1fr; gap: 40px; }
       .form-grid { grid-template-columns: 1fr; }
+      .hero-logo-lg { height: 120px; margin-left: -16px; }
       footer { flex-direction: column; gap: 12px; text-align: center; }
     }
   </style>
@@ -570,8 +581,8 @@
   <header>
     <div class="header-inner">
       <a href="#" class="brand" onclick="resetFilter()">
-        <span class="brand-en">PATISSERIE ARCHIVE</span>
-        <span class="brand-zh">甜點食譜編輯室</span>
+        <img src="Oven.png" alt="Oven Draft" class="brand-logo-sm">
+        <span class="brand-zh">烤箱草稿</span>
       </a>
       <nav class="header-nav">
         <button class="nav-btn" onclick="exportRecipes()">EXPORT JSON</button>
@@ -584,7 +595,7 @@
     <div>
       <span class="hero-eyebrow">CULINARY INDEX &amp; BAKING NOTES / VOL. 2026</span>
       <h1 class="hero-title">
-        Sweet Editorial
+        <img src="Oven.png" alt="Oven Draft" class="hero-logo-lg">
         <span>七大類別手作甜點配方全典藏</span>
       </h1>
     </div>
@@ -613,7 +624,7 @@
   </main>
 
   <footer>
-    <span>PATISSERIE ARCHIVE — 193 EDITORIAL RECIPES</span>
+    <span>OVEN DRAFT — 193 EDITORIAL RECIPES</span>
     <span>HOSTED ON GITHUB PAGES</span>
   </footer>
 
@@ -687,7 +698,6 @@
       "布丁奶酪類"
     ];
 
-    // 依據甜點名稱匹配最貼切的英文圖庫關鍵字，確保主題精準且不重複
     function getUniqueThemeImage(origName, category, id) {
       const keywordMap = [
         { keys: ["戚風", "海綿", "天使", "古早味", "波士頓"], tag: "sponge-cake,chiffon" },
@@ -749,7 +759,6 @@
           break;
         }
       }
-      // 透過 lock=id 確保每一道食譜鎖定獨立不重複的實拍圖片
       return `https://loremflickr.com/800/600/${matchedTag}?lock=${id + 100}`;
     }
 
@@ -1254,7 +1263,7 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(recipes, null, 2));
       const a = document.createElement('a');
       a.setAttribute("href", dataStr);
-      a.setAttribute("download", "patisserie-archive-193.json");
+      a.setAttribute("download", "oven-draft-recipes-193.json");
       document.body.appendChild(a);
       a.click();
       a.remove();
