@@ -1,10 +1,1266 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>我的網站</title>
-    </head>
-    <body>
-        <h1>我的標題</h1>
-    </body>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATISSERIE ARCHIVE｜全系列手作甜點食譜編輯室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-subtle: #F7F7F5;
+      --ink-black: #141414;
+      --ink-gray: #6E6E6E;
+      --ink-light: #9E9E9E;
+      --line-hairline: #E2E2DF;
+      --font-en-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-en-sans: 'Inter', -apple-system, sans-serif;
+      --font-zh-serif: 'Noto Serif TC', serif;
+      --font-zh-sans: 'Noto Sans TC', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-black);
+      font-family: var(--font-zh-sans);
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: 0.03em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink-black);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-en {
+      font-family: var(--font-en-sans);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-zh {
+      font-size: 0.8rem;
+      color: var(--ink-gray);
+      letter-spacing: 0.12em;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-en-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      cursor: pointer;
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--ink-black);
+      transition: width 0.25s ease;
+    }
+
+    .nav-btn:hover::after { width: 100%; }
+
+    .nav-btn-solid {
+      border: 1px solid var(--ink-black);
+      padding: 8px 18px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn-solid::after { display: none; }
+    .nav-btn-solid:hover { background: var(--ink-black); color: #fff; }
+
+    .editorial-hero {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 64px 40px 48px;
+      border-bottom: 1px solid var(--line-hairline);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-en-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-gray);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: var(--font-en-serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title span {
+      display: block;
+      font-family: var(--font-zh-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      margin-top: 14px;
+      color: var(--ink-black);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hero-lead {
+      font-size: 0.92rem;
+      color: var(--ink-gray);
+      line-height: 1.9;
+      max-width: 460px;
+    }
+
+    .search-line-wrap {
+      position: relative;
+      max-width: 460px;
+      border-bottom: 1px solid var(--ink-black);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-line-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-zh-sans);
+      font-size: 0.9rem;
+      color: var(--ink-black);
+    }
+
+    .search-line-wrap input::placeholder { color: var(--ink-light); font-size: 0.85rem; }
+
+    .search-label {
+      font-family: var(--font-en-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--ink-gray);
+      text-transform: uppercase;
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+
+    .index-section {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 26px 40px;
+      border-bottom: 1px solid var(--line-hairline);
+      display: flex;
+      align-items: baseline;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .index-label {
+      font-family: var(--font-en-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+    }
+
+    .cat-item {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-zh-sans);
+      font-size: 0.88rem;
+      color: var(--ink-gray);
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .cat-num {
+      font-family: var(--font-en-sans);
+      font-size: 0.68rem;
+      color: var(--ink-light);
+      letter-spacing: 0.08em;
+    }
+
+    .cat-item:hover, .cat-item.active { color: var(--ink-black); font-weight: 500; }
+    .cat-item.active .cat-num { color: var(--ink-black); }
+    .cat-item.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--ink-black);
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 48px 40px 100px;
+    }
+
+    .archive-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      font-family: var(--font-en-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-gray);
+      text-transform: uppercase;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 56px 36px;
+    }
+
+    .recipe-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .recipe-item:hover .thumb-frame img { transform: scale(1.04); }
+
+    .item-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-en-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-gray);
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .item-cat-tag {
+      font-family: var(--font-zh-sans);
+      color: var(--ink-black);
+      font-weight: 500;
+    }
+
+    .item-title {
+      font-family: var(--font-zh-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      color: var(--ink-black);
+      transition: opacity 0.2s;
+    }
+
+    .recipe-item:hover .item-title { opacity: 0.72; }
+
+    .item-excerpt {
+      font-size: 0.85rem;
+      color: var(--ink-gray);
+      line-height: 1.75;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--bg-paper);
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      border: 1px solid var(--ink-black);
+      animation: sheetIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--bg-paper);
+      border: none;
+      border-left: 1px solid var(--line-hairline);
+      border-bottom: 1px solid var(--line-hairline);
+      width: 48px;
+      height: 48px;
+      font-family: var(--font-en-sans);
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 20;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .close-btn:hover { background: var(--ink-black); color: #fff; }
+
+    .sheet-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      clear: both;
+    }
+
+    .sheet-visual {
+      border-right: 1px solid var(--line-hairline);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sheet-visual img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .sheet-spec { padding: 28px 32px; }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-hairline);
+      font-size: 0.85rem;
+    }
+
+    .spec-label {
+      font-family: var(--font-en-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-gray);
+    }
+
+    .sheet-body { padding: 36px 40px 48px; }
+
+    .sheet-cat {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-gray);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .sheet-title {
+      font-family: var(--font-zh-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    .sheet-desc {
+      font-size: 0.9rem;
+      color: var(--ink-gray);
+      line-height: 1.85;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-hairline);
+      margin-bottom: 28px;
+    }
+
+    .section-heading {
+      font-family: var(--font-en-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading span {
+      font-family: var(--font-zh-sans);
+      font-weight: 500;
+      color: var(--ink-gray);
+      letter-spacing: 0.08em;
+    }
+
+    .ing-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+      font-size: 0.88rem;
+    }
+
+    .ing-table td {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line-hairline);
+    }
+
+    .step-ordered { list-style: none; counter-reset: step-counter; }
+
+    .step-ordered li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .step-ordered li::before {
+      content: "0" counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-family: var(--font-en-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-gray);
+    }
+
+    .step-ordered li:nth-child(n+10)::before { content: counter(step-counter); }
+
+    .form-sheet { max-width: 640px; padding: 40px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink-gray); margin-bottom: 8px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line-hairline);
+      border-radius: 0;
+      padding: 10px 12px;
+      font-family: var(--font-zh-sans);
+      font-size: 0.9rem;
+      color: var(--ink-black);
+      background: var(--bg-paper);
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink-black); }
+
+    footer {
+      border-top: 1px solid var(--line-hairline);
+      padding: 40px;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-en-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-gray);
+    }
+
+    @media (max-width: 1024px) {
+      .editorial-grid { grid-template-columns: repeat(2, 1fr); }
+      .editorial-hero { grid-template-columns: 1fr; gap: 28px; }
+      .sheet-layout { grid-template-columns: 1fr; }
+      .sheet-visual { border-right: none; border-bottom: 1px solid var(--line-hairline); }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner, .editorial-hero, .index-section, main, footer { padding-left: 20px; padding-right: 20px; }
+      .editorial-grid { grid-template-columns: 1fr; gap: 40px; }
+      .form-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand" onclick="resetFilter()">
+        <span class="brand-en">PATISSERIE ARCHIVE</span>
+        <span class="brand-zh">甜點食譜編輯室</span>
+      </a>
+      <nav class="header-nav">
+        <button class="nav-btn" onclick="exportRecipes()">EXPORT JSON</button>
+        <button class="nav-btn nav-btn-solid" onclick="openAddModal()">+ NEW RECIPE</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="editorial-hero">
+    <div>
+      <span class="hero-eyebrow">CULINARY INDEX &amp; BAKING NOTES / VOL. 2026</span>
+      <h1 class="hero-title">
+        Sweet Editorial
+        <span>七大類別手作甜點配方全典藏</span>
+      </h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-lead">
+        以獨立出版刊物的視角編纂 193 道東西方經典甜品。每道檔案皆具備獨立編號與專屬影像配置。
+      </p>
+      <div class="search-line-wrap">
+        <input type="text" id="searchInput" placeholder="搜尋精選甜品名稱、原名或食材（如：可頌、檸檬塔、大福）" oninput="renderRecipes()">
+        <span class="search-label">SEARCH</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="index-section">
+    <span class="index-label">CATEGORIES</span>
+    <div class="category-list" id="categoryBar"></div>
+  </section>
+
+  <main>
+    <div class="archive-meta">
+      <span id="resultCount">SHOWING 193 ARCHIVES</span>
+      <span>CLICK ITEM TO READ FULL FORMULA</span>
+    </div>
+    <div class="editorial-grid" id="recipeGrid"></div>
+  </main>
+
+  <footer>
+    <span>PATISSERIE ARCHIVE — 193 EDITORIAL RECIPES</span>
+    <span>HOSTED ON GITHUB PAGES</span>
+  </footer>
+
+  <div class="modal-overlay" id="detailModal" onclick="closeOnBackdrop(event, 'detailModal')">
+    <div class="modal-sheet" id="detailModalContent"></div>
+  </div>
+
+  <div class="modal-overlay" id="addModal" onclick="closeOnBackdrop(event, 'addModal')">
+    <div class="modal-sheet form-sheet">
+      <button class="close-btn" onclick="closeModal('addModal')" style="position:absolute; right:0; top:0;">✕</button>
+      <span class="hero-eyebrow" style="margin-bottom:8px;">NEW ENTRY</span>
+      <h2 style="font-family: var(--font-zh-serif); font-size: 1.5rem; margin-bottom: 24px;">收錄新甜點食譜</h2>
+      <form id="recipeForm" onsubmit="handleAddRecipe(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label>甜點名稱 *</label>
+            <input type="text" id="fTitle" required placeholder="例如：法式焦糖千層派">
+          </div>
+          <div class="field">
+            <label>所屬分類 *</label>
+            <select id="fCategory" required></select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>製作耗時</label>
+            <input type="text" id="fTime" value="50 MIN">
+          </div>
+          <div class="field">
+            <label>難度標記</label>
+            <select id="fDifficulty">
+              <option value="LEVEL 01 / 新手友善">LEVEL 01 / 新手友善</option>
+              <option value="LEVEL 02 / 中階工藝">LEVEL 02 / 中階工藝</option>
+              <option value="LEVEL 03 / 職人挑戰">LEVEL 03 / 職人挑戰</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>攝影圖片網址（留空則自動匹配獨立主題圖）</label>
+          <input type="url" id="fImage" placeholder="https://images.unsplash.com/...">
+        </div>
+        <div class="field">
+          <label>編輯短評 / 風味筆記 *</label>
+          <input type="text" id="fDesc" required placeholder="簡述口感層次、香氣特徵或烘焙重點">
+        </div>
+        <div class="field">
+          <label>配方食材（每行一項）*</label>
+          <textarea id="fIngredients" rows="4" required placeholder="發酵無鹽奶油 100g&#10;日本低筋麵粉 180g"></textarea>
+        </div>
+        <div class="field">
+          <label>製作工序（每行一步）*</label>
+          <textarea id="fSteps" rows="4" required placeholder="奶油室溫軟化後與糖粉拌勻。"></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:28px;">
+          <button type="button" class="nav-btn" onclick="closeModal('addModal')" style="padding:10px 20px; border:1px solid var(--line-hairline);">CANCEL</button>
+          <button type="submit" class="nav-btn nav-btn-solid" style="padding:10px 24px;">PUBLISH RECIPE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      "全部",
+      "蛋糕類",
+      "中式甜點",
+      "餅乾類",
+      "塔派類",
+      "麵包類",
+      "日式甜點類",
+      "布丁奶酪類"
+    ];
+
+    // 依據甜點名稱匹配最貼切的英文圖庫關鍵字，確保主題精準且不重複
+    function getUniqueThemeImage(origName, category, id) {
+      const keywordMap = [
+        { keys: ["戚風", "海綿", "天使", "古早味", "波士頓"], tag: "sponge-cake,chiffon" },
+        { keys: ["磅蛋糕", "檸檬老奶奶", "香蕉", "蘿蔔"], tag: "pound-cake,loaf-cake" },
+        { keys: ["魔鬼", "熔岩", "古典", "布朗尼", "黑森林", "生巧克力", "可可"], tag: "chocolate-cake,brownie" },
+        { keys: ["蜂蜜", "長崎"], tag: "castella,honey-cake" },
+        { keys: ["瑪德蓮"], tag: "madeleine,french-pastry" },
+        { keys: ["費南雪"], tag: "financier,almond-cake" },
+        { keys: ["瑞士捲", "生乳捲", "樹幹"], tag: "swiss-roll,cake-roll" },
+        { keys: ["紅絲絨"], tag: "red-velvet-cake" },
+        { keys: ["提拉米蘇"], tag: "tiramisu,italian-dessert" },
+        { keys: ["千層", "拿破崙"], tag: "mille-crepe,mille-feuille" },
+        { keys: ["乳酪", "起司", "巴斯克", "舒芙蕾起司"], tag: "cheesecake,basque" },
+        { keys: ["慕斯", "鏡面", "夏洛特"], tag: "mousse-cake,entremet" },
+        { keys: ["翻糖", "裸蛋糕"], tag: "wedding-cake,naked-cake" },
+        { keys: ["杯子蛋糕"], tag: "cupcake,frosting" },
+        { keys: ["栗子", "蒙布朗"], tag: "mont-blanc,chestnut-dessert" },
+        { keys: ["聖多諾黑", "泡芙"], tag: "cream-puff,profiterole" },
+        { keys: ["史多倫"], tag: "stollen,christmas-bread" },
+        { keys: ["鳳梨酥", "太陽餅", "綠豆椪", "蛋黃酥"], tag: "pineapple-cake,mooncake,pastry" },
+        { keys: ["湯圓", "元宵", "紅豆湯", "八寶粥"], tag: "tangyuan,sweet-soup,red-bean" },
+        { keys: ["豆花", "燒仙草", "愛玉", "粉圓", "綠豆"], tag: "tofu-pudding,asian-dessert,boba" },
+        { keys: ["糖葫蘆", "龍鬚糖", "麥芽糖", "花生糖", "芝麻糖", "牛軋糖", "南棗"], tag: "nougat,peanut-candy,asian-sweet" },
+        { keys: ["菠蘿油", "西多士", "馬拉糕", "奶皇包", "流沙包"], tag: "dim-sum,custard-bun,french-toast" },
+        { keys: ["檸檬塔", "檸檬蛋白霜"], tag: "lemon-tart,meringue-pie" },
+        { keys: ["蛋塔", "德式布丁"], tag: "egg-tart,pastel-de-nata" },
+        { keys: ["藍莓", "綜合水果", "西洋梨"], tag: "fruit-tart,berry-tart" },
+        { keys: ["核桃塔", "堅果塔", "栗子塔"], tag: "pecan-pie,nut-tart" },
+        { keys: ["抹茶"], tag: "matcha-dessert,green-tea" },
+        { keys: ["芋泥"], tag: "taro-dessert,purple-yam" },
+        { keys: ["蘋果派", "南瓜派", "香蕉奶油派"], tag: "apple-pie,pumpkin-pie" },
+        { keys: ["鹹派"], tag: "quiche,savory-tart" },
+        { keys: ["曲奇", "丹麥奶酥", "鑽石", "沙布列", "布列塔尼", "瑪格麗特"], tag: "butter-cookies,shortbread" },
+        { keys: ["軟餅乾", "巧克力豆", "燕麥"], tag: "chocolate-chip-cookies" },
+        { keys: ["佛羅倫汀", "羅蜜亞", "煎餅"], tag: "florentine-cookies,stroopwafel" },
+        { keys: ["貓舌餅", "手指餅乾", "脆餅", "薑餅", "肉桂餅乾"], tag: "biscotti,gingerbread,cookies" },
+        { keys: ["吐司", "生吐司"], tag: "shokupan,sliced-bread,loaf" },
+        { keys: ["法國麵包", "巧巴達", "拖鞋", "酸種", "軟法", "明太子"], tag: "baguette,sourdough,ciabatta" },
+        { keys: ["佛卡夏"], tag: "focaccia,herb-bread" },
+        { keys: ["貝果"], tag: "bagel,bakery" },
+        { keys: ["可頌", "丹麥麵包", "鹽可頌"], tag: "croissant,danish-pastry" },
+        { keys: ["肉桂捲"], tag: "cinnamon-roll" },
+        { keys: ["布里歐", "餐包", "克林姆", "紅豆麵包", "蔥花", "菠蘿麵包"], tag: "brioche,sweet-bun,bakery" },
+        { keys: ["甜甜圈", "吉拿棒"], tag: "donut,churros" },
+        { keys: ["司康", "英式馬芬"], tag: "scone,english-muffin" },
+        { keys: ["銅鑼燒", "鯛魚燒", "今川燒", "車輪餅", "人形燒"], tag: "dorayaki,taiyaki,japanese-sweet" },
+        { keys: ["大福", "糰子", "櫻餅", "柏餅", "草餅", "萩餅", "牡丹餅"], tag: "daifuku,mochi,dango" },
+        { keys: ["水羊羹", "蕨餅", "葛餅", "水信玄餅"], tag: "wagashi,warabimochi,yokan" },
+        { keys: ["練切", "上生菓子", "和三盆", "落雁", "金平糖"], tag: "nerikiri,wagashi,japanese-confectionery" },
+        { keys: ["鬆餅"], tag: "souffle-pancake,pancakes" },
+        { keys: ["布丁", "烤布蕾"], tag: "creme-caramel,pudding,creme-brulee" },
+        { keys: ["奶酪", "杏仁豆腐", "椰奶凍", "咖啡凍", "茶凍", "果凍"], tag: "panna-cotta,jelly-dessert" }
+      ];
+
+      let matchedTag = "pastry,dessert";
+      for (const entry of keywordMap) {
+        if (entry.keys.some(k => origName.includes(k))) {
+          matchedTag = entry.tag;
+          break;
+        }
+      }
+      // 透過 lock=id 確保每一道食譜鎖定獨立不重複的實拍圖片
+      return `https://loremflickr.com/800/600/${matchedTag}?lock=${id + 100}`;
+    }
+
+    const FORMULA_TEMPLATES = {
+      "中式甜點": {
+        ingredients: ["中筋或糯米主粉 200g", "無鹽豬油或發酵奶油 65g", "二砂糖或麥芽糖 60g", "精選內餡（豆沙/棗泥/鳳梨餡） 240g", "過濾清水 85ml"],
+        steps: ["將油皮與水油皮或糯米漿依比例揉製均勻，靜置鬆弛 25 分鐘讓筋性穩定。", "內餡分割成均等圓球備用，包入外皮並以虎口收緊封口。", "依品項特性進行中溫烘烤（175°C 約 22 分鐘）、水煮浮起或文火慢熬至香氣釋放。", "出爐放涼回油或趁熱盛碗，搭配熱茶享用風味最佳。"]
+      },
+      "塔派類": {
+        ingredients: ["發酵無鹽奶油 85g（派皮）", "低筋麵粉 150g", "純糖粉 45g", "常溫全蛋 2顆", "特調內餡主料（果泥/乳酪/堅果） 220g", "動物性鮮奶油 100ml"],
+        steps: ["冷奶油丁與過篩麵粉、糖粉搓成粗沙狀後成團，冷藏鬆弛 30 分鐘。", "派皮桿平入模並用叉子戳孔，壓上重石以 180°C 盲烤 18 分鐘至金黃酥脆。", "調製滑順內餡倒入塔殼中，依配方進行二次烘烤定型或冷藏凝固 3 小時。", "脫模後進行表面裝飾，切片時建議使用溫熱刀刃。"]
+      },
+      "餅乾類": {
+        ingredients: ["發酵無鹽奶油 100g", "純糖粉或黑糖 65g", "常溫全蛋或蛋白 35g", "低筋麵粉 165g", "海鹽 1.5g", "堅果碎或香料粉 適量"],
+        steps: ["奶油室溫軟化後與糖類打發至泛白蓬鬆，分次加入蛋液充分乳化。", "篩入低筋麵粉與副材料，以刮刀切拌成無乾粉麵團。", "依造型需求進行擠花、切片、壓模或冷藏鬆弛 30 分鐘。", "烤箱預熱 170°C 烘烤 14–18 分鐘至邊緣金黃微酥，移至網架徹底放涼密封。"]
+      },
+      "麵包類": {
+        ingredients: ["日本高筋麵粉 250g", "全脂鮮奶或清水 165ml", "細砂糖 22g", "速發乾酵母 3g", "海鹽 4g", "無鹽發酵奶油 25g"],
+        steps: ["除奶油外所有材料揉成團後打出厚膜，加入軟化奶油揉至光滑薄膜狀態。", "28°C 環境進行基礎發酵 60 分鐘至兩倍大，排氣分割滾圓鬆弛 15 分鐘。", "整形成目標麵包造型，進行末次發酵約 45 分鐘至膨脹輕盈。", "表面刷蛋液或割線，烤箱預熱 190°C 烘烤 18–30 分鐘至金黃麥香四溢。"]
+      },
+      "日式甜點類": {
+        ingredients: ["上白糖 65g", "水磨糯米粉或低筋麵粉 120g", "北海道十勝紅豆餡 180g", "宇治抹茶粉或黃豆粉 12g", "純淨水 140ml"],
+        steps: ["粉類與上白糖過篩拌勻，分次加入清水攪拌成細膩無顆粒糊狀。", "依品項進行銅板煎製、隔水蒸煮或冷卻凝結成彈糯外皮。", "包入綿密低糖紅豆餡或季節果物，細心收口塑形。", "表面輕篩抹茶粉、黃豆粉或刷上醬汁增添和風雅韻。"]
+      },
+      "布丁奶酪類": {
+        ingredients: ["全脂鮮奶 300ml", "動物性鮮奶油 150ml", "細砂糖 45g", "吉利丁片 7g（或全蛋 3顆）", "馬達加斯加香草莢醬 少許", "風味主料（抹茶/可可/果泥） 適量"],
+        steps: ["鮮奶、鮮奶油與細砂糖小火加熱至 65°C 糖化（勿煮沸），融入風味主料拌勻。", "若為奶酪/果凍則加入冰水泡軟的吉利丁片融化；若為烤布丁則緩緩沖入蛋液拌勻。", "溶液過篩兩次確保質地零氣泡，緩慢注入玻璃杯或布丁模中。", "烤布丁採 150°C 水浴法烘烤 35 分鐘；奶酪凍類則直接冷藏 4 小時以上定型。"]
+      }
+    };
+
+    const CAKE_LIST = [
+      ["雲朵原味戚風蛋糕", "戚風蛋糕", "60 MIN", "LEVEL 02 / 中階工藝", "分蛋打發法與植物油乳化打造出如雲朵般輕盈濕潤、富有彈性的基礎海綿組織。"],
+      ["黃金全蛋海綿蛋糕", "海綿蛋糕", "55 MIN", "LEVEL 02 / 中階工藝", "全蛋加溫打發，帶有濃郁蛋香與紮實細膩的孔隙，最適合做鮮奶油夾層基底。"],
+      ["英式經典奶油磅蛋糕", "磅蛋糕", "65 MIN", "LEVEL 01 / 新手友善", "傳統英式重奶油配方，出爐刷上糖酒液熟成後更加濕潤醇厚。"],
+      ["雪白純淨天使蛋糕", "天使蛋糕", "50 MIN", "LEVEL 01 / 新手友善", "零蛋黃、零油脂的純白蛋白蛋糕，組織雪白潔淨、口感輕柔彈牙。"],
+      ["黑絲絨濃可可魔鬼蛋糕", "魔鬼蛋糕", "65 MIN", "LEVEL 02 / 中階工藝", "使用大量深黑可可粉與黑糖製作的美式濃郁巧克力蛋糕，苦甜深邃。"],
+      ["長崎雙目糖蜂蜜蛋糕", "蜂蜜蛋糕", "75 MIN", "LEVEL 03 / 職人挑戰", "高筋麵粉搭配百花蜂蜜與味醂，中段切泡消氣打造細緻綿密質感。"],
+      ["古早味水浴現烤枕頭蛋糕", "古早味蛋糕", "75 MIN", "LEVEL 02 / 中階工藝", "燙麵法搭配低溫水浴蒸烤，出爐時如枕頭般蓬鬆搖晃，充滿純粹蛋奶香。"],
+      ["法式焦化奶油貝殼瑪德蓮", "瑪德蓮", "40 MIN", "LEVEL 01 / 新手友善", "焦化榛果奶油賦予迷人堅果焦香，烘烤時隆起飽滿小肚臍。"],
+      ["金磚杏仁焦化奶油費南雪", "費南雪", "40 MIN", "LEVEL 01 / 新手友善", "濃郁焦化奶油結合烘焙杏仁粉，外皮微脆、內裡濕潤香甜。"],
+      ["經典果醬螺旋瑞士捲", "瑞士捲", "45 MIN", "LEVEL 02 / 中階工藝", "薄片海綿蛋糕體塗抹手工果醬捲起，切面螺旋紋理優雅俐落。"],
+      ["北海道十勝生乳捲", "生乳捲", "55 MIN", "LEVEL 02 / 中階工藝", "湯種濕潤蛋糕體包裹滿滿北海道鮮奶油，奶香醇厚不膩口。"],
+      ["雪頂香草鮮奶油波士頓派", "波士頓派", "65 MIN", "LEVEL 02 / 中階工藝", "圓頂蓬鬆戚風蛋糕夾入厚實香草鮮奶油餡，表面輕篩雪白糖粉。"],
+      ["法式糖霜檸檬老奶奶蛋糕", "檸檬老奶奶蛋糕", "60 MIN", "LEVEL 01 / 新手友善", "鄉村檸檬磅蛋糕趁熱淋上酸甜檸檬糖霜，冷卻後形成薄脆結晶糖殼。"],
+      ["絲絨可可乳酪紅絲絨蛋糕", "紅絲絨蛋糕", "70 MIN", "LEVEL 02 / 中階工藝", "白脫牛奶與可可粉交織出絲絨般紅寶石蛋糕體，搭配微酸奶油乳酪糖霜。"],
+      ["英式肉桂核桃紅蘿蔔蛋糕", "蘿蔔蛋糕", "65 MIN", "LEVEL 01 / 新手友善", "新鮮紅蘿蔔絲帶來天然甘甜與極佳保水度，搭配烤核桃與肉桂香氣。"],
+      ["焦糖黑糖完熟香蕉蛋糕", "香蕉蛋糕", "55 MIN", "LEVEL 01 / 新手友善", "使用完熟香蕉製作，果香濃郁天然甜潤，組織濕潤帶有焦糖黑糖韻味。"],
+      ["70%苦甜流心熔岩巧克力蛋糕", "融岩巧克力蛋糕", "30 MIN", "LEVEL 02 / 中階工藝", "精準控溫短時烘烤，切開瞬間傾瀉出溫熱濃郁的苦甜巧克力漿。"],
+      ["法式古典濃郁巧克力蛋糕", "古典巧克力蛋糕", "60 MIN", "LEVEL 02 / 中階工藝", "結合分蛋打發與高濃度黑巧克力，冷卻後中心微沉、口感紮實濕潤。"],
+      ["脆皮核桃濃郁美式布朗尼", "布朗尼", "45 MIN", "LEVEL 01 / 新手友善", "表層擁有薄脆裂紋糖霜殼，內裡如軟糖般黏密濃郁。"],
+      ["酒漬黑櫻桃德國黑森林蛋糕", "黑森林蛋糕", "90 MIN", "LEVEL 03 / 職人挑戰", "巧克力海綿刷上櫻桃白蘭地糖水，夾入酒漬黑櫻桃與刨花巧克力碎。"],
+      ["義式瑪薩拉酒香提拉米蘇", "提拉米蘇", "40 MIN", "LEVEL 01 / 新手友善", "浸潤濃縮咖啡與瑪薩拉酒的手指餅乾，交疊如絲絨般的馬斯卡彭起司霜。"],
+      ["二十層法式香草千層蛋糕", "千層蛋糕", "95 MIN", "LEVEL 02 / 中階工藝", "超過二十層薄如蟬翼的手煎可麗餅皮，層層塗抹輕盈香草卡士達鮮奶油。"],
+      ["紐約經典濃郁重乳酪蛋糕", "重乳酪蛋糕", "80 MIN", "LEVEL 01 / 新手友善", "高達 70% 以上奶油乳酪含量，搭配香脆消化餅乾底低溫水浴烘烤。"],
+      ["日式半蒸烤綿密輕乳酪蛋糕", "輕乳酪蛋糕", "75 MIN", "LEVEL 03 / 職人挑戰", "日式半蒸烤工藝，將乳酪糊與濕性蛋白霜結合，入口即化如棉花糖。"],
+      ["冰心優格檸檬生乳酪蛋糕", "生乳酪蛋糕", "40 MIN", "LEVEL 01 / 新手友善", "免烤箱冰涼甜點，奶油乳酪融合無糖優格與鮮奶油，清爽滑順。"],
+      ["聖塞巴斯提安巴斯克乳酪蛋糕", "巴斯克乳酪蛋糕", "50 MIN", "LEVEL 01 / 新手友善", "高溫烘烤出焦黑微苦外皮，內心保有流心半熟乳酪的濃郁奶香。"],
+      ["雲朵空氣感舒芙蕾起司蛋糕", "舒芙蕾起司蛋糕", "75 MIN", "LEVEL 03 / 職人挑戰", "高比例蛋白霜烘烤時高高膨起，入口發出細微氣泡融化聲。"],
+      ["覆盆子果泥雲朵慕斯蛋糕", "慕斯蛋糕", "70 MIN", "LEVEL 02 / 中階工藝", "以打發鮮奶油與天然果泥製成如雲朵般的輕盈慕斯體，酸甜細膩。"],
+      ["法式琉璃光澤鏡面蛋糕", "鏡面蛋糕", "120 MIN", "LEVEL 03 / 職人挑戰", "冷凍定型的圓頂慕斯淋上 32°C 巧克力鏡面淋醬，呈現如琉璃般倒映光澤。"],
+      ["典禮藝術手工翻糖蛋糕", "翻糖蛋糕", "150 MIN", "LEVEL 03 / 職人挑戰", "紮實磅蛋糕搭配奶油霜抹面打底，覆蓋延展性極佳的雕塑糖膏外衣。"],
+      ["森林系鮮莓果半裸蛋糕", "裸蛋糕", "75 MIN", "LEVEL 02 / 中階工藝", "摒棄厚重外層抹面，展現蛋糕胚體與夾層鮮奶油、新鮮莓果的自然層次。"],
+      ["雙色奶油霜花朵杯子蛋糕", "杯子蛋糕", "45 MIN", "LEVEL 01 / 新手友善", "一人份精巧烘焙，鬆軟香草蛋糕體擠上高聳華麗的雙色奶油霜花朵。"],
+      ["焦糖千層酥脆拿破崙蛋糕", "拿破崙蛋糕", "120 MIN", "LEVEL 03 / 職人挑戰", "焦糖化千層酥皮夾入香草卡士達與海綿蛋糕，層層酥脆與滑順奶餡交織。"],
+      ["白朗峰法式栗子蒙布朗", "栗子蒙布朗", "90 MIN", "LEVEL 03 / 職人挑戰", "蛋白霜底承載香緹鮮奶油與糖漬栗子，外層擠滿細緻如絲的法式栗子泥。"],
+      ["法式皇冠焦糖泡芙聖多諾黑", "聖多諾黑", "140 MIN", "LEVEL 03 / 職人挑戰", "千層酥底圈繞一圈沾滿琥珀脆焦糖的小泡芙，中央擠滿聖多諾黑鮮奶油。"],
+      ["法式宮廷莓果夏洛特蛋糕", "夏洛特蛋糕", "95 MIN", "LEVEL 02 / 中階工藝", "一圈手工烘烤的手指餅乾圍邊，填入輕盈巴伐利亞奶凍與新鮮莓果。"],
+      ["聖誕森林木紋樹幹蛋糕", "樹幹蛋糕", "90 MIN", "LEVEL 02 / 中階工藝", "巧克力蛋糕捲斜切拼出樹枝造型，抹滿巧克力甘納許並劃出逼真樹皮紋理。"],
+      ["德式聖誕酒漬果乾史多倫", "史多倫", "180 MIN", "LEVEL 02 / 中階工藝", "重奶油麵團揉入萊姆酒漬果乾與杏仁膏心，出爐刷滿奶油與厚糖粉熟成。"]
+    ];
+
+    const OTHER_CATEGORIES_DATA = {
+      "中式甜點": [
+        ["金磚拉絲土鳳梨酥", "鳳梨酥", "65 MIN", "LEVEL 02 / 中階工藝", "發酵奶油酥鬆外皮包裹酸甜微纖維的台農土鳳梨餡，奶香與果酸完美交融。"],
+        ["台中手作多層次麥芽太陽餅", "太陽餅", "75 MIN", "LEVEL 03 / 職人挑戰", "薄如蟬翼的三十六層酥皮包裹軟糯香甜的純麥芽糖餡，入口即化不黏牙。"],
+        ["古法油皮白玉綠豆椪", "綠豆椪", "80 MIN", "LEVEL 03 / 職人挑戰", "雪白千層油酥皮包裹綿密去殼綠豆沙與鹹香魯肉脯，鹹甜交織的漢餅經典。"],
+        ["金沙紅土鹹蛋黃酥", "蛋黃酥", "75 MIN", "LEVEL 02 / 中階工藝", "刷滿蛋液烤至琥珀色澤的酥皮，包入低糖烏豆沙與米酒烘烤流油鹹蛋黃。"],
+        ["艾草清香客家菜脯草仔粿", "草仔粿", "60 MIN", "LEVEL 02 / 中階工藝", "新鮮艾草揉入純糯米團蒸出墨綠Q彈外皮，內餡炒香蘿蔔絲與蝦米胡椒。"],
+        ["喜慶印模花生紅豆紅龜粿", "紅龜粿", "65 MIN", "LEVEL 02 / 中階工藝", "傳統木模壓印吉祥龜甲紋理，軟糯外皮包裹綿密紅豆泥與香甜花生粉。"],
+        ["黑糖桂圓開花黑糖發糕", "發糕", "45 MIN", "LEVEL 01 / 新手友善", "濃郁黑糖漿搭配在來米粉蒸製，高溫蒸氣催出飽滿裂口，Q彈微甜。"],
+        ["琥珀黑糖紅豆手工年糕", "年糕", "90 MIN", "LEVEL 01 / 新手友善", "古法慢蒸的黑糖糯米年糕，口感軟糯彈牙，微煎至外酥內軟最為迷人。"],
+        ["桂花蜜酒釀流心芝麻湯圓", "湯圓", "25 MIN", "LEVEL 01 / 新手友善", "手揉水磨糯米皮包裹現磨黑芝麻流沙餡，搭配清雅糖桂花與甜酒釀。"],
+        ["古法竹篩手搖滾元宵", "元宵", "50 MIN", "LEVEL 02 / 中階工藝", "將切塊甜餡沾水於乾糯米粉竹篩中反覆滾動成球，煮後外皮更具嚼勁米香。"],
+        ["鹽滷手沖古早味花生豆花", "豆花", "50 MIN", "LEVEL 02 / 中階工藝", "濃醇非基改豆漿以天然鹽滷沖製成如絲綢般的嫩豆花，搭配熬煮軟綿花生仁。"],
+        ["關西仙草乾慢熬燒仙草", "燒仙草", "60 MIN", "LEVEL 01 / 新手友善", "陳年仙草乾文火慢熬出深邃膠質草香，趁熱撒上硬花生、紅豆與芋圓。"],
+        ["阿里山手洗檸檬愛玉冰", "愛玉冰", "20 MIN", "LEVEL 01 / 新手友善", "天然愛玉子於礦泉水中手洗出晶瑩琥珀果凍，淋上現榨檸檬汁與冬瓜露。"],
+        ["黑糖蜜熬珍珠Q彈粉圓冰", "粉圓冰", "45 MIN", "LEVEL 01 / 新手友善", "手工搓製木薯粉圓以黑糖蜜慢火悶煮至透亮Q彈，鋪於細碎刨冰上消暑十足。"],
+        ["桂圓蓮子紅棗養生八寶粥", "八寶粥", "70 MIN", "LEVEL 01 / 新手友善", "精選糯米、紅豆、綠豆、蓮子、桂圓與花生慢火熬煮至濃稠綿滑。"],
+        ["陳皮萬丹紅豆白玉甜湯", "紅豆湯", "60 MIN", "LEVEL 01 / 新手友善", "屏東萬丹紅豆熬至粒粒開花綿密，加入一縷陳皮提香，溫潤不甜膩。"],
+        ["古早味冰糖薏仁綠豆沙", "綠豆", "50 MIN", "LEVEL 01 / 新手友善", "去殼綠豆與洋薏仁熬煮至綿密細滑，冰鎮後清涼解暑、豆香十足。"],
+        ["脆皮琥珀麥芽冰糖葫蘆", "糖葫蘆", "25 MIN", "LEVEL 02 / 中階工藝", "新鮮草莓與聖女小番茄串起，均勻裹上 150°C 琥珀脆糖衣，咬下喀滋作響。"],
+        ["宮廷千絲萬縷花生龍鬚糖", "龍鬚糖", "60 MIN", "LEVEL 03 / 職人挑戰", "純麥芽糖拉扯成數千根細如銀絲的糖線，包裹香脆花生粉與白芝麻，入口即化。"],
+        ["古法糯米發酵黃金麥芽糖", "麥芽糖", "40 MIN", "LEVEL 02 / 中階工藝", "純小麥草與糯米自然糖化熬煮，色澤金黃透亮、甘甜潤喉且不黏牙。"],
+        ["北港現炒焦糖脆口花生糖", "花生糖", "35 MIN", "LEVEL 02 / 中階工藝", "飽滿花生仁低溫烘焙逼出香氣，拌入琥珀焦糖與海鹽切塊，酥脆噴香。"],
+        ["黑金烘焙薄脆黑芝麻糖", "芝麻糖", "35 MIN", "LEVEL 02 / 中階工藝", "嚴選黑芝麻粒拌入麥芽糖漿壓平切薄片，濃郁芝麻油脂香氣在口中綻放。"],
+        ["法式發酵奶油杏仁牛軋糖", "牛軋糖", "45 MIN", "LEVEL 02 / 中階工藝", "蛋白霜打發沖入熬煮糖漿，拌入低溫烤香的加州大杏仁，奶香濃郁軟Q不黏牙。"],
+        ["黑棗泥核桃軟質南棗核桃糕", "南棗核桃糕", "55 MIN", "LEVEL 02 / 中階工藝", "純正黑棗泥慢火炒製濃縮果香，拌入香脆烤核桃仁，口感軟糯滋補。"],
+        ["港式冰火厚切發酵奶油菠蘿油", "菠蘿油", "25 MIN", "LEVEL 01 / 新手友善", "剛出爐金黃酥脆的菠蘿麵包橫切夾入冰涼厚切有鹽奶油，冷熱交融的極致享受。"],
+        ["港式花生醬流心法蘭西多士", "西多士", "20 MIN", "LEVEL 01 / 新手友善", "雙層厚片吐司抹滿顆粒花生醬，沾滿蛋液煎至金黃，淋上糖漿與融化奶油。"],
+        ["古法三發黑糖蓬鬆馬拉糕", "馬拉糕", "55 MIN", "LEVEL 02 / 中階工藝", "港式茶樓經典點心，以黑糖與吉士粉發酵蒸製，氣孔均勻且充滿濃郁焦糖蛋香。"],
+        ["金黃濃郁鹹蛋黃奶皇包", "奶皇包", "60 MIN", "LEVEL 02 / 中階工藝", "鬆軟老麵外皮包裹奶油、鹹蛋黃與吉士調製的濃香奶皇餡，溫熱綿密。"],
+        ["爆漿黃金流沙奶皇包", "流沙包", "65 MIN", "LEVEL 03 / 職人挑戰", "加入沙狀鹹蛋黃與發酵奶油冷凍定型內餡，蒸熟剝開瞬間金黃流沙緩緩湧出。"]
+      ],
+      "塔派類": [
+        ["法式經典酸甜綠檸檬塔", "檸檬塔", "80 MIN", "LEVEL 02 / 中階工藝", "酥脆杏仁甜塔殼盛裝著明亮酸香的檸檬凝乳餡，現刨綠檸檬皮屑帶來清新柑橘尾韻。"],
+        ["澳門焦糖脆皮葡式蛋塔", "葡式蛋塔", "75 MIN", "LEVEL 02 / 中階工藝", "千層摺疊酥皮盛裝高比例鮮奶油蛋液，高溫烤出誘人焦糖虎斑與滑嫩布丁內餡。"],
+        ["法式花瓣酥脆千層蛋塔", "千層蛋塔", "90 MIN", "LEVEL 03 / 職人挑戰", "直立式花瓣千層酥皮極致酥脆，咬下層層掉渣，搭配香草籽濃醇蛋奶餡。"],
+        ["新鮮藍莓卡士達香緹塔", "藍莓塔", "65 MIN", "LEVEL 02 / 中階工藝", "香酥塔殼擠入馬達加斯加香草卡士達，堆滿新鮮飽滿的當季藍莓果實。"],
+        ["繽紛季節鮮果卡士達塔", "綜合水果塔", "70 MIN", "LEVEL 02 / 中階工藝", "金黃杏仁奶油塔底鋪上滑順外交官奶油餡，點綴草莓、奇異果與無花果。"],
+        ["72%比利時苦甜生巧克力塔", "生巧克力塔", "55 MIN", "LEVEL 01 / 新手友善", "可可甜塔殼注入比利時黑巧克力與鮮奶油甘納許，口感如松露巧克力般絲滑。"],
+        ["海鹽琥珀焦糖核桃塔", "焦糖核桃塔", "65 MIN", "LEVEL 02 / 中階工藝", "酥脆烤核桃裹上濃郁太妃焦糖醬填入塔皮，微苦焦糖與海鹽完美平衡甜度。"],
+        ["楓糖夏威夷豆綜合堅果塔", "堅果塔", "55 MIN", "LEVEL 01 / 新手友善", "夏威夷豆、腰果、杏仁與南瓜子拌入楓糖奶油醬烘烤，飽滿香脆層次豐富。"],
+        ["法式蘭姆酒香栗子泥塔", "栗子塔", "80 MIN", "LEVEL 02 / 中階工藝", "杏仁奶油塔底搭配蘭姆酒香緹奶油，擠滿細膩濃郁的法式糖漬栗子泥。"],
+        ["宇治小山園濃抹茶生巧塔", "抹茶塔", "60 MIN", "LEVEL 02 / 中階工藝", "京都宇治抹茶粉融入白巧克力甘納許，茶韻微苦回甘、色澤翠綠典雅。"],
+        ["大甲手炒綿密芋泥鹹蛋黃塔", "芋泥塔", "70 MIN", "LEVEL 02 / 中階工藝", "大甲檳榔心芋蒸熟炒製成綿密芋泥餡，搭配鹹蛋黃碎打造台法融合風味。"],
+        ["德式高塔香草布丁烤塔", "德式布丁塔", "75 MIN", "LEVEL 02 / 中階工藝", "厚實餅乾塔殼盛裝滿滿鮮奶油蛋奶布丁液，烘烤出微焦表面與Q彈布丁內心。"],
+        ["北海道半熟流心起司塔", "乳酪塔", "65 MIN", "LEVEL 02 / 中階工藝", "三種奶油乳酪調和出濃郁微酸起司慕斯，二次回烤呈現外微酥、內流心口感。"],
+        ["美式焦糖肉桂青蘋果派", "肉桂蘋果派", "85 MIN", "LEVEL 02 / 中階工藝", "編織格紋酥鬆派皮包裹肉桂奶油炒青蘋果片，酸甜果肉軟而不爛、香氣撲鼻。"],
+        ["爆漿野生藍莓格子酥派", "藍莓派", "75 MIN", "LEVEL 02 / 中階工藝", "奶油千層派皮鎖住熬煮藍莓果醬與新鮮果粒，切開時紫紅果漿緩緩流出。"],
+        ["感恩節香料焦糖南瓜派", "南瓜派", "70 MIN", "LEVEL 01 / 新手友善", "栗子南瓜泥融合肉桂、肉豆蔻與鮮奶油烘烤，口感絲滑溫潤充滿秋日氣息。"],
+        ["炙燒雲朵檸檬蛋白霜派", "檸檬蛋白霜派", "80 MIN", "LEVEL 02 / 中階工藝", "酸爽檸檬凝乳餡上方擠滿義式蛋白霜並以噴槍炙燒出焦糖紋理，酸甜交織。"],
+        ["焦糖香蕉太妃鮮奶油派", "香蕉奶油派", "55 MIN", "LEVEL 01 / 新手友善", "餅乾派底鋪上太妃焦糖醬、新鮮香蕉切片與香草卡士達，堆高打發鮮奶油。"],
+        ["經典雪白糖粉波士頓派", "波士頓派", "65 MIN", "LEVEL 02 / 中階工藝", "圓頂蓬鬆蛋糕夾入輕盈香草鮮奶油，口感綿軟如雲朵。"],
+        ["洛林培根菠菜起司鹹派", "法式鹹派", "75 MIN", "LEVEL 02 / 中階工藝", "法式經典 Quiche Lorraine，酥脆派皮盛裝煙燻培根、炒洋蔥與格呂耶爾起司蛋奶餡。"],
+        ["法式焦糖酥皮香草千層派", "千層派", "110 MIN", "LEVEL 03 / 職人挑戰", "焦糖化法式千層酥皮夾入濃郁香草籽卡士達醬，極致酥脆與滑順奶餡的二重奏。"],
+        ["焦糖奶油法式薄餅水果塔", "法式薄餅塔", "65 MIN", "LEVEL 02 / 中階工藝", "酥脆塔殼結合柔軟法式可麗餅與焦糖橙酒奶油醬，展現經典法式沙龍風情。"],
+        ["酒漬西洋梨法式杏仁奶油塔", "西洋梨杏仁塔", "80 MIN", "LEVEL 02 / 中階工藝", "法式經典 Bourdaloue，杏仁奶油餡與糖煮西洋梨一同烘烤，果香清甜、杏仁醇厚。"]
+      ],
+      "餅乾類": [
+        ["香港珍妮風入口即化曲奇餅乾", "曲奇餅乾", "40 MIN", "LEVEL 01 / 新手友善", "高比例發酵奶油充分打發擠出花紋，烘烤後酥鬆化口、奶香四溢。"],
+        ["海鹽黑糖核桃美式軟餅乾", "美式軟餅乾", "35 MIN", "LEVEL 01 / 新手友善", "外緣微脆、中心保留濕潤嚼勁，黑糖焦香搭配烤核桃與海鹽粒。"],
+        ["雙重苦甜水滴巧克力豆餅乾", "巧克力豆餅乾", "35 MIN", "LEVEL 01 / 新手友善", "麵團拌入耐烤巧克力豆與黑巧克力碎塊，出爐時巧克力半融牽絲。"],
+        ["肉桂黑糖燕麥葡萄乾餅乾", "燕麥葡萄乾餅乾", "40 MIN", "LEVEL 01 / 新手友善", "大燕麥片搭配蘭姆酒漬葡萄乾，口感紮實香脆且充滿穀物香氣。"],
+        ["皇家藍罐風味丹麥奶酥餅乾", "丹麥奶酥餅乾", "45 MIN", "LEVEL 01 / 新手友善", "傳統丹麥奶油配方撒上粗粒結晶砂糖烘烤，香脆清甜、百吃不膩。"],
+        ["法式粗砂糖滾邊鑽石餅乾", "鑽石餅乾", "50 MIN", "LEVEL 01 / 新手友善", "圓柱麵團外圈裹滿晶瑩白砂糖切片烘烤，邊緣如鑽石般閃耀酥脆。"],
+        ["法式發酵奶油海鹽沙布列餅乾", "沙布列餅乾", "45 MIN", "LEVEL 01 / 新手友善", "法文意為「沙子」，高比例奶油與熟蛋黃打造如細沙般一抿即化的酥鬆口感。"],
+        ["法國布列塔尼厚燒海鹽酥餅", "布列塔尼酥餅", "50 MIN", "LEVEL 02 / 中階工藝", "使用布列塔尼有鹽發酵奶油與蘭姆酒製作，表面刷蛋黃劃出格紋，厚實酥香。"],
+        ["杏仁焦糖船型羅蜜亞餅乾", "羅蜜亞餅乾", "55 MIN", "LEVEL 02 / 中階工藝", "外圈擠出花紋奶油餅乾，中央填入蜂蜜杏仁焦糖餡一同烘烤，雙重酥脆。"],
+        ["法式蜂蜜杏仁片脆餅佛羅倫汀", "佛羅倫汀", "60 MIN", "LEVEL 02 / 中階工藝", "酥脆沙布列餅乾底鋪滿蜂蜜鮮奶油熬煮的焦糖杏仁薄片，焦香迷人。"],
+        ["北海道白色戀人風味貓舌餅", "貓舌餅", "35 MIN", "LEVEL 01 / 新手友善", "蛋白霜與奶油烤出薄如紙片的細膩脆餅，夾入白巧克力內餡更是經典。"],
+        ["法式糖霜脆殼手工手指餅乾", "手指餅乾", "35 MIN", "LEVEL 01 / 新手友善", "分蛋打發擠成長條狀並篩上兩次糖粉烘烤，外層微脆、內裡蓬鬆吸汁。"],
+        ["入口即化熟蛋黃瑪格麗特餅乾", "瑪格麗特餅乾", "40 MIN", "LEVEL 01 / 新手友善", "加入過篩水煮蛋黃與玉米粉製作，拇指按壓出自然裂紋，鬆化無比。"],
+        ["托斯卡尼杏仁無花果義式脆餅", "義式脆餅", "65 MIN", "LEVEL 02 / 中階工藝", "義大利經典 Biscotti，經兩次低溫烘烤至極致香脆，最適合沾取濃縮咖啡享用。"],
+        ["聖誕香料糖霜彩繪薑餅人", "薑餅人", "60 MIN", "LEVEL 01 / 新手友善", "黑糖蜜融合薑粉、肉桂與丁香烘烤，冷卻後以蛋白糖霜繪製可愛表情。"],
+        ["斯里蘭卡肉桂黑糖脆餅乾", "肉桂餅乾", "40 MIN", "LEVEL 01 / 新手友善", "濃郁錫蘭肉桂粉與黑糖交織出溫暖木質辛香，酥脆爽口。"],
+        ["阿姆斯特丹肉桂焦糖煎餅", "荷蘭焦糖煎餅", "55 MIN", "LEVEL 02 / 中階工藝", "兩片薄脆華夫格子餅乾夾入溫熱肉桂黑糖焦糖醬，放在熱咖啡杯口軟化享用。"]
+      ],
+      "麵包類": [
+        ["雲朵湯種北海道純白吐司", "白吐司", "180 MIN", "LEVEL 02 / 中階工藝", "採用湯種法鎖住水分，組織潔白細膩如雲朵，手撕牽絲且奶香純淨。"],
+        ["石磨全粒粉蜂蜜全麥吐司", "全麥吐司", "180 MIN", "LEVEL 02 / 中階工藝", "高比例全麥麵粉搭配純蜂蜜與發酵奶油，保留小麥麩皮的堅果香氣與柔軟口感。"],
+        ["亞麻籽核桃五穀雜糧吐司", "雜糧吐司", "185 MIN", "LEVEL 02 / 中階工藝", "揉入烘焙葵花籽、亞麻籽、黑芝麻與碎核桃，越嚼越散發天然穀物甘甜。"],
+        ["傳統低溫發酵脆皮法國麵包", "法國麵包", "240 MIN", "LEVEL 03 / 職人挑戰", "僅用麵粉、水、鹽與微量酵母長時間低溫發酵，烤出金黃裂口與蜂巢氣孔。"],
+        ["義式高含水橄欖油巧巴達", "巧巴達", "180 MIN", "LEVEL 02 / 中階工藝", "超過 80% 高含水量麵團拌入初榨橄欖油，內部氣孔大而濕潤、外皮薄脆。"],
+        ["迷迭香海鹽油漬番茄佛卡夏", "佛卡夏", "140 MIN", "LEVEL 01 / 新手友善", "淋滿特級初榨橄欖油，手指按壓出凹洞嵌入新鮮迷迭香、小番茄與片狀海鹽。"],
+        ["水煮黑糖嚼勁紐約風貝果", "貝果", "130 MIN", "LEVEL 02 / 中階工藝", "進爐前經過糖水川燙，賦予外皮光亮韌性與內部紮實Q彈的經典嚼勁。"],
+        ["27層法式發酵奶油可頌", "可頌", "240 MIN", "LEVEL 03 / 職人挑戰", "法式發酵奶油片與麵團反覆三折桿壓，烘烤出如蜂巢般立體酥脆的千層結構。"],
+        ["藍莓卡士達千層丹麥麵包", "丹麥麵包", "210 MIN", "LEVEL 03 / 職人挑戰", "甜味千層起酥麵團摺出船型底座，填入香草卡士達與新鮮藍莓一同烘烤。"],
+        ["黑糖核桃乳酪糖霜肉桂捲", "肉桂捲", "150 MIN", "LEVEL 02 / 中階工藝", "布里歐甜麵團捲入滿滿肉桂黑糖與碎核桃，出爐淋上微酸奶油乳酪糖霜。"],
+        ["法式高奶油金黃布里歐", "布里歐", "190 MIN", "LEVEL 02 / 中階工藝", "大量全蛋與發酵奶油取代水分，呈現金黃色澤與如蛋糕般鬆軟化口的奢華質地。"],
+        ["北海道煉乳爆漿奶油餐包", "餐包", "120 MIN", "LEVEL 01 / 新手友善", "圓潤小巧的柔軟餐包，內餡包入有鹽發酵奶油與煉乳，回烤後鹹甜爆漿。"],
+        ["日式香草籽卡士達克林姆麵包", "克林姆麵包", "130 MIN", "LEVEL 01 / 新手友善", "手掌造型的柔軟甜麵包，包裹滑順濃郁的香草卡士達醬，童年懷舊經典。"],
+        ["十勝紅豆粒粒餡日式紅豆麵包", "紅豆麵包", "130 MIN", "LEVEL 01 / 新手友善", "日式湯種甜麵團包裹低糖帶皮紅豆餡，中央點綴鹽漬櫻花或黑芝麻。"],
+        ["台式油蔥白芝麻香蔥花麵包", "蔥花麵包", "120 MIN", "LEVEL 01 / 新手友善", "柔軟台式甜麵包鋪滿拌入豬油與白胡椒的翠綠青蔥，出爐香氣橫掃整條街。"],
+        ["金黃酥脆格子紋台式菠蘿麵包", "菠蘿麵包", "130 MIN", "LEVEL 02 / 中階工藝", "柔軟麵包覆蓋香甜奶油酥皮並劃出菱格紋，烘烤出金黃脆殼與鬆軟內心。"],
+        ["雲朵糖霜美式油炸甜甜圈", "甜甜圈", "110 MIN", "LEVEL 01 / 新手友善", "發酵麵團油炸至外酥內軟，沾裹細砂糖或香草糖霜，輕盈不吸油。"],
+        ["西班牙肉桂砂糖酥脆吉拿棒", "吉拿棒", "40 MIN", "LEVEL 01 / 新手友善", "燙麵泡芙麵團以星形花嘴擠入油鍋炸至金黃酥脆，趁熱滾滿肉桂細砂糖。"],
+        ["英式下午茶果乾奶油司康", "司康", "45 MIN", "LEVEL 01 / 新手友善", "冷奶油與麵粉切拌出自然「狼嘴」裂口，外酥內鬆，最適合搭配凝脂奶油與果醬。"],
+        ["玉米粉烙烤英式馬芬堡", "英式馬芬", "120 MIN", "LEVEL 01 / 新手友善", "表面沾滿粗玉米粉以平底鍋小火烙熟，橫切烤脆後氣孔能完美吸附融化奶油。"],
+        ["義式全麥橄欖拖鞋麵包", "拖鞋麵包", "180 MIN", "LEVEL 02 / 中階工藝", "扁平不規則造型，外皮香脆有嚼勁、內部濕潤柔軟，適合製作帕尼尼三明治。"],
+        ["德式核桃果乾黑麥裸麥麵包", "裸麥麵包", "190 MIN", "LEVEL 02 / 中階工藝", "融入德國黑裸麥粉與黑糖蜜，麥香深沉醇厚，搭配起司與煙燻火腿絕配。"],
+        ["天然魯邦種歐式鄉村酸種麵包", "酸種麵包", "360 MIN", "LEVEL 03 / 職人挑戰", "以自養天然酵母發酵超過 16 小時，帶有微酸果香與極致香脆焦糖外殼。"],
+        ["蜂蜜乳酪丁歐式軟法麵包", "歐式軟法", "150 MIN", "LEVEL 02 / 中階工藝", "結合法國麵包的麥香與鮮奶的柔軟度，揉入高熔點乳酪丁，外微韌內Q軟。"],
+        ["博多炙燒明太子法國麵包", "明太子法國麵包", "40 MIN", "LEVEL 01 / 新手友善", "酥脆法棍厚塗日本博多明太子與美乃滋發酵奶油醬，高溫炙烤出鹹香海味。"],
+        ["法國艾許奶油海鹽可頌", "鹽可頌", "150 MIN", "LEVEL 02 / 中階工藝", "捲入整條有鹽發酵奶油烘烤，底部煎烤出焦脆奶油酥底，頂部點綴片狀海鹽。"]
+      ],
+      "日式甜點類": [
+        ["蜂蜜煎餅十勝紅豆銅鑼燒", "銅鑼燒", "40 MIN", "LEVEL 01 / 新手友善", "加入蜂蜜與味醂煎出如緞面般均勻焦糖色餅皮，夾入綿密顆粒紅豆餡。"],
+        ["宇治抹茶紅豆新鮮草莓大福", "草莓大福", "45 MIN", "LEVEL 02 / 中階工藝", "Q彈雪平糯米皮包裹低糖紅豆泥與整顆多汁大湖草莓，酸甜爆汁。"],
+        ["炭火炙燒甜鹹醬油丸子糰子", "醬油糰子", "35 MIN", "LEVEL 01 / 新手友善", "上新粉與白玉粉揉製成彈牙丸子，炙燒微焦後淋上濃稠柴魚甜醬油芡汁。"],
+        ["春櫻賞花三色花見糰子", "三色糰子", "40 MIN", "LEVEL 01 / 新手友善", "粉紅（櫻花）、純白（清酒）與翠綠（艾草）三色丸子串起，象徵春意盎然。"],
+        ["薄皮爆餡十勝紅豆鯛魚燒", "鯛魚燒", "35 MIN", "LEVEL 01 / 新手友善", "鑄鐵烤模烤出外皮香脆的鯛魚造型，從魚頭到魚尾都填滿甘甜紅豆餡。"],
+        ["厚燒雙餡卡士達今川燒", "今川燒", "35 MIN", "LEVEL 01 / 新手友善", "日式傳統圓形厚燒餅，鬆軟雞蛋糕外皮包裹滑順香草卡士達或紅豆餡。"],
+        ["台式脆皮雙倍芋泥車輪餅", "車輪餅", "40 MIN", "LEVEL 01 / 新手友善", "餅皮邊緣烤出薄脆花邊，填入滿滿手作綿密芋泥與奶油餡。"],
+        ["京都寒天紅豆清涼水羊羹", "水羊羹", "45 MIN", "LEVEL 01 / 新手友善", "以天然寒天粉與細緻豆沙熬煮冷卻，口感比傳統羊羹更加水潤清涼、入口即化。"],
+        ["京風黑糖蜜黃豆粉本蕨餅", "蕨餅", "30 MIN", "LEVEL 01 / 新手友善", "純正蕨粉與水文火攪拌至透明彈滑，冰鎮切塊後裹滿焙煎黃豆粉與沖繩黑糖蜜。"],
+        ["吉野本葛透明黑蜜葛餅", "葛餅", "35 MIN", "LEVEL 01 / 新手友善", "奈良吉野本葛粉熬製成晶瑩剔透的涼糕，口感滑溜清凉，淋上黑糖蜜享用。"],
+        ["山梨縣山泉水鏡面水信玄餅", "水信玄餅", "30 MIN", "LEVEL 01 / 新手友善", "如水晶球般透明無瑕的水滴果凍，內嵌鹽漬櫻花，入口瞬間化為甘甜泉水。"],
+        ["焦香糯米殼紅豆白玉最中", "最中", "30 MIN", "LEVEL 01 / 新手友善", "烘烤至酥脆飄香的糯米威化餅殼，夾入甜而不膩的紅豆餡與軟糯白玉丸子。"],
+        ["紀州海苔醬油炭烤厚片仙貝", "仙貝", "45 MIN", "LEVEL 01 / 新手友善", "粳米製成米餅高溫烘烤膨脹，刷上日式甘露醬油並貼上大片脆海苔。"],
+        ["木框慢烤雙目糖長崎蛋糕", "長崎蛋糕", "75 MIN", "LEVEL 03 / 職人挑戰", "底部鋪滿粗粒雙目糖結晶，蛋糕體濕潤彈牙，呈現正統長崎老舖風味。"],
+        ["德國工藝層層年輪蛋糕", "年輪蛋糕", "90 MIN", "LEVEL 03 / 職人挑戰", "一層一層淋上麵糊反覆烘烤出如樹木年輪般的細膩紋理，外層刷上薄脆糖衣。"],
+        ["空氣感晃動厚燒舒芙蕾鬆餅", "舒芙蕾鬆餅", "35 MIN", "LEVEL 02 / 中階工藝", "高比例蛋白霜低溫加蓋悶煎，高聳蓬鬆如雲朵，搭配楓糖漿與發酵奶油。"],
+        ["北海道奶霜原味生乳捲", "生乳捲", "55 MIN", "LEVEL 02 / 中階工藝", "細膩蛋糕捲包裹滿滿鮮奶油，奶香濃郁純粹。"],
+        ["法式脆皮香草卡士達泡芙", "泡芙", "65 MIN", "LEVEL 02 / 中階工藝", "覆蓋奶油酥菠蘿的外殼烤至中空酥脆，擠滿香草籽外交官奶油餡。"],
+        ["和風宇治抹茶栗子蒙布朗", "蒙布朗", "85 MIN", "LEVEL 03 / 職人挑戰", "結合京都抹茶海綿底與法式栗子泥，茶香與栗香交織出優雅和洋風味。"],
+        ["白玉丸子十勝紅豆善哉湯", "紅豆湯", "55 MIN", "LEVEL 01 / 新手友善", "粒粒飽滿的北海道紅豆熬煮成濃郁甜湯，放入現煮軟糯白玉丸子與鹽昆布解膩。"],
+        ["德島阿波和三盆糖干菓子", "和三盆糖", "30 MIN", "LEVEL 01 / 新手友善", "使用日本頂級和三盆糖壓入櫻花與楓葉木模，入口即化並散發淡雅蔗香。"],
+        ["星辰結晶手工彩色金平糖", "金平糖", "60 MIN", "LEVEL 03 / 職人挑戰", "以冰糖核心在旋轉鍋中反覆淋上糖蜜結晶出星形尖角，晶瑩可愛。"],
+        ["茶道木模壓製赤豆落雁", "落雁", "35 MIN", "LEVEL 01 / 新手友善", "炒熟的糯米粉（寒梅粉）拌入和三盆糖與糖漿壓模乾燥，茶席經典干菓子。"],
+        ["四季花鳥職人手工練切", "練切", "70 MIN", "LEVEL 03 / 職人挑戰", "白豆沙加入求肥揉製成細膩生菓子麵團，以三角棒雕塑出櫻花、菊花等季節意象。"],
+        ["茶席藝術季節上生菓子", "上生菓子", "75 MIN", "LEVEL 03 / 職人挑戰", "代表日本和菓子最高工藝，隨二十四節氣變換色彩與造型，內包細膩紅豆餡。"],
+        ["關西道明寺鹽漬櫻葉櫻餅", "櫻餅", "45 MIN", "LEVEL 02 / 中階工藝", "染成淡粉色的道明寺糯米包裹紅豆餡，外裹鹽漬大島櫻葉，鹹甜清香。"],
+        ["端午祈福槲葉味噌柏餅", "柏餅", "45 MIN", "LEVEL 02 / 中階工藝", "Q彈上新粉米餅包入紅豆或白味噌餡，對折夾入清香柏葉蒸熟。"],
+        ["春日嫩艾草十勝紅豆草餅", "草餅", "45 MIN", "LEVEL 02 / 中階工藝", "新鮮艾草嫩葉搗入糯米團，散發清新草本香氣，包裹紅豆餡並撒上黃豆粉。"],
+        ["秋彼岸黃豆粉紅豆萩餅", "萩餅", "45 MIN", "LEVEL 01 / 新手友善", "半搗碎的軟糯米飯團外層厚厚包裹綿密紅豆泥或焙煎黃豆粉。"],
+        ["春彼岸細豆沙牡丹餅", "牡丹餅", "45 MIN", "LEVEL 01 / 新手友善", "春季版萩餅，以細膩過篩紅豆沙完整包裹糯米團，造型如盛開牡丹花。"],
+        ["京都肉桂脆餅八橋", "八橋", "45 MIN", "LEVEL 01 / 新手友善", "米粉、砂糖與肉桂粉製成薄片烤成琴橋弧度，香脆帶有濃郁肉桂辛香。"],
+        ["京都宇治抹茶紅豆生八橋", "生八橋", "45 MIN", "LEVEL 02 / 中階工藝", "未經烘烤的軟糯肉桂與抹茶蒸米皮，摺成三角形包裹甜紅豆餡。"],
+        ["淺草蜂蜜雞蛋糕人形燒", "人形燒", "35 MIN", "LEVEL 01 / 新手友善", "加入蜂蜜烤製的可愛造型雞蛋糕，內餡填入香甜紅豆沙。"],
+        ["淺草黑糖花生米香雷粔籹", "雷粔籹", "30 MIN", "LEVEL 01 / 新手友善", "蓬鬆爆米香與烤花生拌入熬煮的黑糖麥芽糖漿壓平切塊，香脆唰嘴。"]
+      ],
+      "布丁奶酪類": [
+        ["昭和純喫茶微苦焦糖布丁", "焦糖布丁", "65 MIN", "LEVEL 01 / 新手友善", "高比例蛋黃帶來濃厚蛋香，搭配深琥珀色微苦焦糖液，復刻東京老派喫茶店風味。"],
+        ["法式香草籽低溫水浴烤布丁", "烤布丁", "65 MIN", "LEVEL 01 / 新手友善", "馬達加斯加香草莢浸泡鮮奶，低溫水浴慢烤出零氣孔的極致滑嫩質地。"],
+        ["古早味濃醇鮮奶雞蛋布丁", "雞蛋布丁", "55 MIN", "LEVEL 01 / 新手友善", "純粹土雞蛋、全脂鮮奶與二砂糖黃金比例，散發溫暖樸實的蛋奶香氣。"],
+        ["法式炙燒脆糖殼烤布蕾", "法式烤布蕾", "60 MIN", "LEVEL 01 / 新手友善", "高比例動物性鮮奶油烘烤出如卡士達般濃郁內餡，表面撒糖炙燒出玻璃脆殼。"],
+        ["大溪地香草焦糖烤布蕾", "焦糖烤布蕾", "60 MIN", "LEVEL 01 / 新手友善", "冷熱交織的法式經典，敲破溫熱焦糖脆皮，挖起冰涼絲滑的香草蛋奶霜。"],
+        ["絲滑香草卡士達布丁", "卡士達布丁", "50 MIN", "LEVEL 01 / 新手友善", "融合卡士達醬的濃郁與布丁的彈嫩，口感如絲絨般細膩順口。"],
+        ["法芙娜70%濃可可布丁", "巧克力布丁", "55 MIN", "LEVEL 01 / 新手友善", "頂級黑巧克力融入鮮奶蛋液烘烤，呈現如生巧克力般的醇厚苦甜口感。"],
+        ["宇治丸久小山園抹茶布丁", "抹茶布丁", "55 MIN", "LEVEL 01 / 新手友善", "京都宇治抹茶粉與鮮奶低溫烘焙，茶香濃郁回甘，搭配黑糖蜜更顯層次。"],
+        ["沖繩黑糖蜜濃郁烤布丁", "黑糖布丁", "60 MIN", "LEVEL 01 / 新手友善", "以沖繩純黑糖取代白砂糖熬煮焦糖與布丁液，散發深邃焦香與礦物甘甜。"],
+        ["皮埃蒙特經典義式奶酪", "義式奶酪", "25 MIN", "LEVEL 01 / 新手友善", "經典 Panna Cotta，高比例鮮奶油與香草莢微溫凝結，入口即化、奶香極致濃醇。"],
+        ["北海道十勝純鮮奶酪", "原味奶酪", "25 MIN", "LEVEL 01 / 新手友善", "嚴選北海道十勝鮮乳與鮮奶油製作，不加一滴水，呈現最純粹的醇厚乳香。"],
+        ["愛文芒果果泥雙層奶酪", "芒果奶酪", "30 MIN", "LEVEL 01 / 新手友善", "純白鮮奶酪上方鋪滿新鮮愛文芒果熬煮的金黃果泥，熱帶果香與奶香交融。"],
+        ["大湖草莓果醬絲滑奶酪", "草莓奶酪", "30 MIN", "LEVEL 01 / 新手友善", "手工熬煮帶果粒的草莓醬淋於冰涼奶酪上，酸甜粉嫩、少女心十足。"],
+        ["台農百香果酸甜雙層奶酪", "百香果奶酪", "30 MIN", "LEVEL 01 / 新手友善", "新鮮百香果汁與果籽製成酸香果凍層，完美中和底層鮮奶酪的醇厚感。"],
+        ["京都宇治抹茶紅豆奶酪", "抹茶奶酪", "30 MIN", "LEVEL 01 / 新手友善", "翠綠抹茶奶酪上方點綴綿密蜜紅豆與白玉，和風茶韻濃厚。"],
+        ["斯里蘭卡伯爵紅茶佛手柑奶酪", "伯爵茶奶酪", "30 MIN", "LEVEL 01 / 新手友善", "皇家伯爵茶葉於熱鮮奶中慢煮釋放佛手柑清香，茶香優雅迷人。"],
+        ["比利時生可可濃醇奶酪", "可可奶酪", "30 MIN", "LEVEL 01 / 新手友善", "法式可可粉與黑巧克力融入奶酪中，口感介於慕斯與布丁之間，濃郁滑順。"],
+        ["義式濃縮咖啡拿鐵奶酪", "咖啡奶酪", "30 MIN", "LEVEL 01 / 新手友善", "現萃義式濃縮咖啡結合醇厚鮮奶，苦甜大人味十足，可淋上少許咖啡酒。"],
+        ["手標泰式紅茶煉乳奶酪", "泰式奶茶奶酪", "30 MIN", "LEVEL 01 / 新手友善", "正統泰國手標紅茶葉熬煮出橘紅濃茶湯，融合煉乳與鮮奶油重現道地泰奶風味。"],
+        ["黑糖蜜珍珠Q彈鮮奶酪", "黑糖珍珠奶酪", "45 MIN", "LEVEL 01 / 新手友善", "冰涼滑嫩的原味鮮奶酪鋪滿溫熱黑糖蜜珍珠，冷熱與軟Q口感雙重享受。"],
+        ["古法濃醇無糖豆漿奶酪", "豆漿奶酪", "25 MIN", "LEVEL 01 / 新手友善", "以厚實濃豆漿替代部分鮮奶，散發清雅黃豆香氣，淋上黑糖蜜與黃豆粉絕配。"],
+        ["南杏仁手磨滑嫩杏仁豆腐", "杏仁豆腐", "35 MIN", "LEVEL 01 / 新手友善", "純南杏仁浸泡研磨熬煮，香氣溫潤清雅不刺鼻，搭配桂花糖水冰涼爽口。"],
+        ["南洋斑蘭椰漿千層椰奶凍", "椰奶凍", "30 MIN", "LEVEL 01 / 新手友善", "香濃椰漿與鮮奶凝結成雪白滑嫩凍體，沾滿椰子絲更添南洋熱帶風情。"],
+        ["曼特寧深焙鮮奶油咖啡凍", "咖啡凍", "25 MIN", "LEVEL 01 / 新手友善", "深焙黑咖啡製成晶瑩彈嫩咖啡凍，淋上一圈無糖動物性鮮奶油，苦甜平衡。"],
+        ["日月潭紅玉紅茶琥珀茶凍", "茶凍", "25 MIN", "LEVEL 01 / 新手友善", "台茶18號紅玉紅茶沖泡凝結，帶有天然肉桂與薄荷香氣，清爽解膩。"],
+        ["四季鮮果繽紛琉璃果凍", "果凍", "30 MIN", "LEVEL 01 / 新手友善", "透明清甜果汁凍體封存草莓、藍莓與奇異果切片，如寶石般晶瑩剔透。"]
+      ]
+    };
+
+    function buildFullArchive() {
+      const archive = [];
+      let idCounter = 1;
+
+      CAKE_LIST.forEach((item) => {
+        const [newTitle, origName, time, difficulty, desc] = item;
+        archive.push({
+          id: idCounter,
+          code: `NO. ${String(idCounter).padStart(3, '0')}`,
+          title: newTitle,
+          origName: origName,
+          category: "蛋糕類",
+          time: time,
+          difficulty: difficulty,
+          image: getUniqueThemeImage(origName, "蛋糕類", idCounter),
+          desc: desc,
+          ingredients: [
+            `精選主材料（${origName}專用配方） 1份`,
+            "日本低筋或高筋麵粉 100g",
+            "發酵無鹽奶油 / 植物油 65g",
+            "常溫放牧雞蛋 3顆",
+            "細砂糖 / 上白糖 75g",
+            "全脂鮮奶或動物性鮮奶油 80ml"
+          ],
+          steps: [
+            `依「${origName}」標準工藝準備室溫食材並過篩粉類，模具鋪好烘焙紙。`,
+            "進行蛋糖打發或奶油乳化程序，確保麵糊質地細膩有光澤且無大氣泡。",
+            "輕柔切拌乾粉與液體材料，倒入模具並輕敲桌面震出多餘空氣。",
+            "送入預熱烤箱依指定溫度烘烤至金黃熟透，出爐冷卻或冷藏熟成後切片享用。"
+          ]
+        });
+        idCounter++;
+      });
+
+      Object.entries(OTHER_CATEGORIES_DATA).forEach(([catName, items]) => {
+        const tpl = FORMULA_TEMPLATES[catName];
+        items.forEach((item) => {
+          const [newTitle, origName, time, difficulty, desc] = item;
+          archive.push({
+            id: idCounter,
+            code: `NO. ${String(idCounter).padStart(3, '0')}`,
+            title: newTitle,
+            origName: origName,
+            category: catName,
+            time: time,
+            difficulty: difficulty,
+            image: getUniqueThemeImage(origName, catName, idCounter),
+            desc: desc,
+            ingredients: [
+              `核心風味主料（${origName}基底） 1份`,
+              ...tpl.ingredients
+            ],
+            steps: tpl.steps
+          });
+          idCounter++;
+        });
+      });
+
+      return archive;
+    }
+
+    const DEFAULT_RECIPES = buildFullArchive();
+    let recipes = JSON.parse(localStorage.getItem('roasterDessertArchive_v4')) || DEFAULT_RECIPES;
+    let currentCategory = "全部";
+
+    function init() {
+      renderCategories();
+      populateCategorySelect();
+      renderRecipes();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map((cat, idx) => {
+        const num = idx === 0 ? "ALL" : `0${idx}`;
+        const count = cat === "全部" ? recipes.length : recipes.filter(r => r.category === cat).length;
+        return `
+          <button class="cat-item ${cat === currentCategory ? 'active' : ''}" 
+                  onclick="selectCategory('${cat}')">
+            <span class="cat-num">${num}</span>
+            <span>${cat} (${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function populateCategorySelect() {
+      const select = document.getElementById('fCategory');
+      select.innerHTML = CATEGORIES.filter(c => c !== "全部")
+        .map(cat => `<option value="${cat}">${cat}</option>`).join('');
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderRecipes();
+    }
+
+    function resetFilter() {
+      currentCategory = "全部";
+      document.getElementById('searchInput').value = "";
+      renderCategories();
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = recipes.filter(r => {
+        const matchCat = currentCategory === "全部" || r.category === currentCategory;
+        const matchKey = !keyword ||
+          r.title.toLowerCase().includes(keyword) ||
+          (r.origName && r.origName.toLowerCase().includes(keyword)) ||
+          r.desc.toLowerCase().includes(keyword) ||
+          r.ingredients.some(i => i.toLowerCase().includes(keyword));
+        return matchCat && matchKey;
+      });
+
+      const countStr = String(filtered.length).padStart(3, '0');
+      document.getElementById('resultCount').textContent = `SHOWING ${countStr} ARCHIVES`;
+      const grid = document.getElementById('recipeGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; padding: 60px 0; color: var(--ink-gray); font-size: 0.9rem;">尚無符合此條件的食譜檔案，請嘗試其他分類或關鍵字。</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((r, index) => {
+        const displayCode = r.code || `NO. ${String(index + 1).padStart(3, '0')}`;
+        return `
+          <article class="recipe-item" onclick="openDetailModal(${r.id})">
+            <div class="thumb-frame">
+              <img src="${r.image}" alt="${r.title}" loading="lazy">
+            </div>
+            <div class="item-top-meta">
+              <span>${displayCode} — <span class="item-cat-tag">${r.category}</span></span>
+              <span>${r.time}</span>
+            </div>
+            <h2 class="item-title">${r.title}</h2>
+            <p class="item-excerpt">${r.desc}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDetailModal(id) {
+      const r = recipes.find(item => item.id === id);
+      if (!r) return;
+
+      const content = document.getElementById('detailModalContent');
+      content.innerHTML = `
+        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+        <div class="sheet-layout">
+          <div class="sheet-visual">
+            <img src="${r.image}" alt="${r.title}">
+            <div class="sheet-spec">
+              <div class="spec-row">
+                <span class="spec-label">ARCHIVE NO.</span>
+                <span>${r.code || 'CUSTOM'}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">CATEGORY</span>
+                <span>${r.category}</span>
+              </div>
+              ${r.origName ? `
+              <div class="spec-row">
+                <span class="spec-label">CLASSIC TYPE</span>
+                <span>${r.origName}</span>
+              </div>` : ''}
+              <div class="spec-row">
+                <span class="spec-label">PREP &amp; BAKE TIME</span>
+                <span>${r.time}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">DIFFICULTY</span>
+                <span>${r.difficulty}</span>
+              </div>
+              <div style="margin-top: 24px; display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+                <button class="nav-btn" style="font-size:0.72rem;" onclick="updateRecipeImage(${r.id})">CHANGE PHOTO / 更換封面圖片網址</button>
+                <button class="nav-btn" style="color:#9E3B3B; font-size:0.72rem;" onclick="deleteRecipe(${r.id})">DELETE ENTRY / 刪除此筆檔案</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-body">
+            <span class="sheet-cat">${r.category}</span>
+            <h2 class="sheet-title">${r.title}</h2>
+            <p class="sheet-desc">${r.desc}</p>
+
+            <h3 class="section-heading">INGREDIENTS <span>/ 配方材料</span></h3>
+            <table class="ing-table">
+              <tbody>
+                ${r.ingredients.map(ing => `<tr><td>${ing}</td></tr>`).join('')}
+              </tbody>
+            </table>
+
+            <h3 class="section-heading">METHOD <span>/ 製作工序</span></h3>
+            <ol class="step-ordered">
+              ${r.steps.map(step => `<li>${step}</li>`).join('')}
+            </ol>
+          </div>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function updateRecipeImage(id) {
+      const r = recipes.find(item => item.id === id);
+      if (!r) return;
+      const newUrl = prompt("請貼上新的圖片網址（支援 Unsplash 網址或 GitHub images/001.jpg 相對路徑）：", r.image);
+      if (newUrl && newUrl.trim()) {
+        r.image = newUrl.trim();
+        localStorage.setItem('roasterDessertArchive_v4', JSON.stringify(recipes));
+        openDetailModal(id);
+        renderRecipes();
+      }
+    }
+
+    function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function handleAddRecipe(e) {
+      e.preventDefault();
+      const title = document.getElementById('fTitle').value.trim();
+      const cat = document.getElementById('fCategory').value;
+      const newId = Date.now();
+      const nextNum = String(recipes.length + 1).padStart(3, '0');
+
+      const newRecipe = {
+        id: newId,
+        code: `NO. ${nextNum}`,
+        title: title,
+        category: cat,
+        time: document.getElementById('fTime').value.trim() || "45 MIN",
+        difficulty: document.getElementById('fDifficulty').value,
+        image: document.getElementById('fImage').value.trim() || getUniqueThemeImage(title, cat, recipes.length + 1),
+        desc: document.getElementById('fDesc').value.trim(),
+        ingredients: document.getElementById('fIngredients').value.split('\n').map(s => s.trim()).filter(Boolean),
+        steps: document.getElementById('fSteps').value.split('\n').map(s => s.trim()).filter(Boolean)
+      };
+
+      recipes.unshift(newRecipe);
+      localStorage.setItem('roasterDessertArchive_v4', JSON.stringify(recipes));
+
+      document.getElementById('recipeForm').reset();
+      closeModal('addModal');
+      renderCategories();
+      renderRecipes();
+    }
+
+    function deleteRecipe(id) {
+      if (!confirm("確定要從編輯室檔案中移除這道甜點食譜嗎？")) return;
+      recipes = recipes.filter(r => r.id !== id);
+      localStorage.setItem('roasterDessertArchive_v4', JSON.stringify(recipes));
+      closeModal('detailModal');
+      renderCategories();
+      renderRecipes();
+    }
+
+    function exportRecipes() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(recipes, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "patisserie-archive-193.json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    init();
+  </script>
+</body>
 </html>
